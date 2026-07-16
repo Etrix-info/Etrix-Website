@@ -1,0 +1,49 @@
+// Prisma Schema for Signal Works
+// PostgreSQL database with Lead, Project, and AdminUser models
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Models ─────────────────────────────────────────────────────────────────
+
+model Lead {
+  id          String      @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  serviceType String
+  message     String
+  status      String      @default("NEW")
+  createdAt   DateTime    @default(now())
+
+  @@map("leads")
+}
+
+model Project {
+  id            String          @id @default(cuid())
+  title         String
+  category      String
+  clientName    String
+  summary       String
+  outcome       String?
+  thumbnailUrl  String?
+  isPublished   Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+
+  @@map("projects")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+
+  @@map("admin_users")
+}
